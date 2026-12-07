@@ -1,6 +1,6 @@
-# Glacier.Showcase User Manual (`v1.2.0`)
+# Glacier.Showcase User Manual (`v1.2.4`)
 
-`Glacier.Showcase` is an ASP.NET Core Blazor InteractiveServer web application demonstrating 15 Glacier ecosystem libraries in a single desktop-friendly UI.
+`Glacier.Showcase` is an ASP.NET Core Blazor InteractiveServer web application demonstrating 15 Glacier ecosystem libraries in a single local browser cockpit, aligned in `v1.2.4` with `Glacier.Agent 1.7.1`, `Glacier.Inference 1.12.0`, `Glacier.Rag 1.4.6`, `Glacier.Serve 1.9.5`, and `Glacier.Tune 1.7.3`. It complements the `Glacier.Studio` desktop IDE and `Glacier.MemEx`-backed agent/server workflows (`Glacier.Cli` / `Glacier.Serve`).
 
 ## 1. Running the Application
 

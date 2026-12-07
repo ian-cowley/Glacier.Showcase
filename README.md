@@ -4,11 +4,13 @@
 
 **Unified .NET 10 Blazor Web Cockpit demonstrating 15 Glacier ecosystem libraries across multi-agent orchestration, real-time hardware telemetry, and live CPU vs GPU benchmarks.**
 
-*Version `1.2.0` | Blazor InteractiveServer (.NET 10) | 15 Integrated Glacier Subsystems*
+*Version `1.2.4` | Blazor InteractiveServer (.NET 10) | 15 Integrated Glacier Subsystems*
 
 ## Overview
 
-`Glacier.Showcase` brings the Glacier C# stack together in one local web application. Instead of isolated toy examples, it exercises real `Glacier.Agent` tool-calling workflows, `Glacier.Rag` + `Glacier.Vector` + `Glacier.Graph` retrieval over tabular and document data, `Glacier.Inference` / `Glacier.Serve` / `Glacier.Clavier` local routing and KV pooling, and live `Glacier.Gpu` vs CPU AVX-512 benchmarks inside interactive Razor pages.
+`Glacier.Showcase` brings the Glacier C# stack together in one local web application. Instead of isolated toy examples, it exercises `Glacier.Agent 1.7.1` tool-calling workflows, `Glacier.Rag 1.4.6` + `Glacier.Vector 1.4.0` + `Glacier.Graph 1.3.0` retrieval over tabular and document data, `Glacier.Inference 1.12.0` / `Glacier.Serve 1.9.5` / `Glacier.Tune 1.7.3` / `Glacier.Clavier 1.2.2` local routing and KV pooling, and live `Glacier.Gpu 1.3.0` vs CPU AVX-512 benchmarks inside interactive Razor pages.
+
+Within the broader Glacier ecosystem, `Glacier.Showcase` sits alongside the native desktop IDE (`Glacier.Studio`), the command-line runner (`Glacier.Cli`), and episodic memory / sleep consolidation (`Glacier.MemEx`) as the web cockpit for exploring the stack end to end.
 
 ## Visual Views
 
