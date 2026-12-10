@@ -11,7 +11,7 @@
 @implements IDisposable
 @rendermode InteractiveServer
 
-<PageTitle>Glacier Suite - Multi-Agent Investment Advisor</PageTitle>
+<PageTitle>Glacier Software - Multi-Agent Investment Cockpit</PageTitle>
 
 <div class="dashboard-container">
     <!-- Left: Chat Panel -->
@@ -19,7 +19,14 @@
         <div class="panel-header">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
                 <h2 class="panel-title">
-                    <span class="gradient-text">Glacier Suite</span>
+                    <span style="display: inline-flex; align-items: center; gap: 0.55rem;">
+                        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M32 6 L8 56 L22 56 L32 27 Z" fill="#22d3ee" />
+                            <path d="M32 6 L56 56 L42 56 L32 27 Z" fill="#06b6d4" />
+                            <path d="M32 35 L25 56 L39 56 Z" fill="#0891b2" />
+                        </svg>
+                        <span class="gradient-text">Glacier Suite</span>
+                    </span>
                 </h2>
                 <div class="history-selector">
                     <select @onchange="OnRunSelected" class="history-dropdown">
@@ -34,9 +41,9 @@
             <!-- Brand Banner -->
             <div class="brand-banner">
                 <div style="margin-bottom: 0.75rem;">
-                    <a href="mission-control" style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #00ffcc, #0099ff); color: #000; font-weight: 800; font-size: 0.85rem; padding: 0.4rem 1rem; border-radius: 6px; text-decoration: none; box-shadow: 0 0 16px rgba(0, 255, 204, 0.4);">
-                        <span>⚡ LAUNCH MISSION CONTROL</span>
-                        <span style="font-size: 0.7rem; background: rgba(0,0,0,0.2); padding: 0.1rem 0.4rem; border-radius: 4px;">LIVE COCKPIT</span>
+                    <a href="mission-control" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #06b6d4; color: #06131a; font-weight: 700; font-size: 0.82rem; padding: 0.42rem 0.95rem; border-radius: 6px; text-decoration: none; border: 1px solid #22d3ee;">
+                        <span>LAUNCH MISSION CONTROL</span>
+                        <span style="font-size: 0.68rem; background: rgba(6, 19, 26, 0.16); color: #06131a; padding: 0.1rem 0.4rem; border-radius: 4px;">LIVE COCKPIT</span>
                     </a>
                 </div>
                 <div class="brand-chips">
@@ -154,8 +161,8 @@
                                 </feMerge>
                             </filter>
                             <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#38bdf8" />
-                                <stop offset="100%" stop-color="#0284c7" />
+                                <stop offset="0%" stop-color="#22d3ee" />
+                                <stop offset="100%" stop-color="#0891b2" />
                             </linearGradient>
                             <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#818cf8" stop-opacity="0.8"/>
@@ -438,7 +445,10 @@
                     }
                     else
                     {
-                        <div style="font-size: 2.5rem; opacity: 0.4;">⏳</div>
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.55; margin-bottom: 0.5rem;" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
                         <h3>Awaiting Compilation</h3>
                         <p style="color: var(--text-muted); text-align: center;">
                             The Prospectus Designer agent will generate the PDF at the end of the orchestration pipeline.
@@ -851,7 +861,7 @@
     {
         if (IsThinking && State.RegisteredAgents.TryGetValue(agentName, out var info) && (info.Status == "Thinking" || info.Status == "Executing Tool"))
         {
-            return info.Status == "Executing Tool" ? "#fbbf24" : "#38bdf8";
+            return info.Status == "Executing Tool" ? "#d97706" : "#22d3ee";
         }
 
         bool hasLogs = State.StepLogs.Any(l => l.AgentName == agentName);

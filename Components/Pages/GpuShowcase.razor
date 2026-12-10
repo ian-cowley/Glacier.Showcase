@@ -4,40 +4,45 @@
 @inject GpuAccelerationBenchmarkService BenchmarkService
 @rendermode InteractiveServer
 
-<PageTitle>Glacier Suite - Bare-Metal GPU Acceleration</PageTitle>
+<PageTitle>Glacier Software - Bare-Metal GPU Acceleration</PageTitle>
 
 <div class="container-fluid py-4" style="max-width: 1400px;">
     <!-- Header Banner -->
-    <div class="card shadow-sm border-0 mb-4" style="background: linear-gradient(135deg, #0d1b2a, #1b263b); color: #e0e1dd; border-radius: 12px;">
+    <div class="card shadow-sm mb-4" style="background: linear-gradient(135deg, #0f1014, #181a20); color: #e5e7eb; border: 1px solid #232630; border-radius: 12px;">
         <div class="card-body p-4">
             <div class="d-flex align-items-center justify-content-between flex-wrap">
                 <div>
-                    <h2 class="fw-bold mb-1" style="color: #48cae4;">
-                        <i class="bi bi-cpu-fill me-2"></i>Glacier Bare-Metal GPU &amp; SIMD Acceleration
+                    <h2 class="fw-bold mb-1 d-flex align-items-center gap-2" style="color: #22d3ee;">
+                        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M32 6 L8 56 L22 56 L32 27 Z" fill="#22d3ee" />
+                            <path d="M32 6 L56 56 L42 56 L32 27 Z" fill="#06b6d4" />
+                            <path d="M32 35 L25 56 L39 56 Z" fill="#0891b2" />
+                        </svg>
+                        <span>Glacier Bare-Metal GPU &amp; SIMD Acceleration</span>
                     </h2>
-                    <p class="mb-0 text-light opacity-75">
-                        Direct P/Invoke driver and hardware intrinsic execution across NVIDIA CUDA/SASS, Direct3D 12 / DirectML, and CPU AVX-512 / AVX2.
+                    <p class="mb-0" style="color: #9ca3af;">
+                        Direct P/Invoke driver and hardware intrinsic execution across NVIDIA CUDA/SASS, Direct3D 12 / DirectML, and CPU AVX-512 / AVX2 on .NET 10+.
                     </p>
                 </div>
                 <div class="mt-3 mt-md-0">
-                    <span class="badge @(BenchmarkService.IsGpuAvailable ? "bg-success" : "bg-info text-dark") px-3 py-2 fs-6 shadow-sm">
+                    <span class="badge px-3 py-2 fs-6 shadow-sm" style="@(BenchmarkService.IsGpuAvailable ? "background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35);" : "background: #06b6d4; color: #06131a; font-weight: 700;")">
                         <i class="bi bi-shield-check me-1"></i>
                         @(BenchmarkService.IsGpuAvailable ? "Zero-SDK Bare-Metal GPU Active" : "SIMD Vectorized CPU Engine Active")
                     </span>
                 </div>
             </div>
-            <hr style="border-color: rgba(255,255,255,0.15);" />
+            <hr style="border-color: #232630;" />
             <div class="row g-3 text-center">
                 <div class="col-md-6">
-                    <div class="p-2 rounded" style="background: rgba(255,255,255,0.05);">
-                        <small class="text-uppercase tracking-wider opacity-75">Detected Compute Target</small>
-                        <div class="fw-bold text-info">@BenchmarkService.DetectedHardware</div>
+                    <div class="p-2 rounded" style="background: #131419; border: 1px solid #232630;">
+                        <small class="text-uppercase tracking-wider" style="color: #8b93a3;">Detected Compute Target</small>
+                        <div class="fw-bold" style="color: #22d3ee; font-variant-numeric: tabular-nums;">@BenchmarkService.DetectedHardware</div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="p-2 rounded" style="background: rgba(255,255,255,0.05);">
-                        <small class="text-uppercase tracking-wider opacity-75">Host CPU Vector Intrinsics</small>
-                        <div class="fw-bold text-success">@GetSimdProfile()</div>
+                    <div class="p-2 rounded" style="background: #131419; border: 1px solid #232630;">
+                        <small class="text-uppercase tracking-wider" style="color: #8b93a3;">Host CPU Vector Intrinsics</small>
+                        <div class="fw-bold" style="color: #10b981; font-variant-numeric: tabular-nums;">@GetSimdProfile()</div>
                     </div>
                 </div>
             </div>

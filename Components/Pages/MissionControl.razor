@@ -5,16 +5,21 @@
 @rendermode InteractiveServer
 @implements IDisposable
 
-<PageTitle>Glacier Mission Control - Real-Time .NET 10 Visual Cockpit</PageTitle>
+<PageTitle>Glacier Mission Control - Real-Time .NET 10+ Visual Cockpit</PageTitle>
 
 <div class="mc-container">
     <!-- Header HUD -->
     <header class="mc-header">
         <div class="header-left">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M32 6 L8 56 L22 56 L32 27 Z" fill="#22d3ee" />
+                <path d="M32 6 L56 56 L42 56 L32 27 Z" fill="#06b6d4" />
+                <path d="M32 35 L25 56 L39 56 Z" fill="#0891b2" />
+            </svg>
             <div class="pulse-indicator"></div>
             <div>
                 <h1 class="mc-title">GLACIER MISSION CONTROL</h1>
-                <p class="mc-subtitle">Real-Time Pure C# .NET 10 Hardware, Architecture &amp; Training Telemetry</p>
+                <p class="mc-subtitle">Real-Time Pure C# .NET 10+ Hardware, Architecture &amp; Training Telemetry</p>
             </div>
         </div>
         <div class="hud-badges">
@@ -32,7 +37,7 @@
             </div>
             <div class="hud-badge magenta">
                 <span class="badge-label">ARCHITECTURE</span>
-                <span class="badge-val">100% Pure C# .NET 10</span>
+                <span class="badge-val">100% Pure C# .NET 10+</span>
             </div>
         </div>
     </header>
@@ -40,22 +45,22 @@
     <!-- Navigation Tabs -->
     <nav class="mc-tabs">
         <button class="mc-tab @(ActiveTab == "speedometer" ? "active" : "")" @onclick='() => SetTab("speedometer")'>
-            ⚡ Inference Speedometer
+            Inference Speedometer
         </button>
         <button class="mc-tab @(ActiveTab == "loss" ? "active" : "")" @onclick='() => SetTab("loss")'>
-            📉 Fine-Tuning Loss Monitor
+            Fine-Tuning Loss Monitor
         </button>
         <button class="mc-tab @(ActiveTab == "graph" ? "active" : "")" @onclick='() => SetTab("graph")'>
-            🕸️ 3D Knowledge Graph
+            3D Knowledge Graph
         </button>
         <button class="mc-tab @(ActiveTab == "vector" ? "active" : "")" @onclick='() => SetTab("vector")'>
-            🔥 Vector Heatmap &amp; Memory
+            Vector Heatmap &amp; Memory
         </button>
         <button class="mc-tab @(ActiveTab == "paged" ? "active" : "")" @onclick='() => SetTab("paged")'>
-            🧠 PagedAttention Pool
+            PagedAttention Pool
         </button>
         <button class="mc-tab @(ActiveTab == "architecture" ? "active" : "")" @onclick='() => SetTab("architecture")'>
-            📐 System Architecture
+            System Architecture
         </button>
     </nav>
 
@@ -71,19 +76,19 @@
                     <div class="gauge-wrapper">
                         <svg class="gauge-svg" viewBox="0 0 300 170">
                             <!-- Background Arc -->
-                            <path d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="#162238" stroke-width="22" stroke-linecap="round" />
+                            <path d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="#232630" stroke-width="22" stroke-linecap="round" />
                             <!-- Active Arc -->
                             <path d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="url(#gaugeGradient)" stroke-width="22" stroke-linecap="round"
                                   stroke-dasharray="377" stroke-dashoffset="@(377 - (377 * Math.Clamp(CurrentTokensPerSec / 100.0, 0.0, 1.0)))" />
                             <!-- Needle -->
-                            <line x1="150" y1="150" x2="150" y2="45" stroke="#ff0077" stroke-width="4" stroke-linecap="round"
+                            <line x1="150" y1="150" x2="150" y2="45" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"
                                   style="transform-origin: 150px 150px; transform: rotate(@(-90 + (180 * Math.Clamp(CurrentTokensPerSec / 100.0, 0.0, 1.0)))deg); transition: transform 0.25s ease-out;" />
-                            <circle cx="150" cy="150" r="10" fill="#00ffcc" />
+                            <circle cx="150" cy="150" r="10" fill="#06b6d4" />
                             <defs>
                                 <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" stop-color="#00ffff" />
-                                    <stop offset="50%" stop-color="#00ff88" />
-                                    <stop offset="100%" stop-color="#ff0077" />
+                                    <stop offset="0%" stop-color="#0891b2" />
+                                    <stop offset="50%" stop-color="#06b6d4" />
+                                    <stop offset="100%" stop-color="#22d3ee" />
                                 </linearGradient>
                             </defs>
                         </svg>
@@ -119,11 +124,11 @@
                     <div class="prompt-input-row">
                         <input type="text" @bind="InferencePrompt" class="mc-input" placeholder="Enter prompt to benchmark live..." disabled="@IsGenerating" />
                         <button class="mc-btn-primary" @onclick="ExecuteInferencePromptAsync" disabled="@IsGenerating">
-                            @(IsGenerating ? "⏳ Generating..." : "⚡ Run Live Inference")
+                            @(IsGenerating ? "Generating..." : "Run Live Inference")
                         </button>
                         @if (IsGenerating)
                         {
-                            <button class="mc-btn-cancel" @onclick="CancelInference">✕ Cancel</button>
+                            <button class="mc-btn-cancel" @onclick="CancelInference">Cancel</button>
                         }
                     </div>
 
@@ -141,7 +146,7 @@
                     <h3 class="panel-heading">Live Autoregressive Token Stream</h3>
                     <div class="terminal-box">
                         <div class="terminal-header">
-                            <span>SESSION: PURE C# .NET 10 | NO C++/PYTHON DLLS</span>
+                            <span>SESSION: PURE C# .NET 10+ | NO C++/PYTHON DLLS</span>
                             <span class="status-dot">LIVE</span>
                         </div>
                         <div class="terminal-body">
@@ -248,13 +253,13 @@
                             <polygon points="@GetPolygonPoints()" fill="url(#lossGrad)" opacity="0.3" />
 
                             <!-- Loss Polyline -->
-                            <polyline points="@GetPolylinePoints()" fill="none" stroke="#00ffcc" stroke-width="3" />
+                            <polyline points="@GetPolylinePoints()" fill="none" stroke="#22d3ee" stroke-width="3" />
 
                             <!-- Gradient Definition -->
                             <defs>
                                 <linearGradient id="lossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stop-color="#00ffcc" />
-                                    <stop offset="100%" stop-color="#00ffcc" stop-opacity="0" />
+                                    <stop offset="0%" stop-color="#06b6d4" />
+                                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
                                 </linearGradient>
                             </defs>
                         </svg>
@@ -314,7 +319,7 @@
                             <g class="graph-node-g" @onclick="() => SelectGraphNode(node.Id)" style="cursor: pointer;">
                                 <circle cx="@pos.X" cy="@pos.Y" r="@(isSelected ? 22 : 16)"
                                         fill="@GetNodeColor(node.Category)"
-                                        stroke="@(isSelected ? "#ffffff" : "#00ffcc")" stroke-width="@(isSelected ? 3 : 1)" />
+                                        stroke="@(isSelected ? "#e5e7eb" : "#22d3ee")" stroke-width="@(isSelected ? 3 : 1)" />
                                 <text x="@pos.X" y="@(pos.Y + 28)" text-anchor="middle" fill="#d0e2ff" font-size="11" font-weight="600">
                                     @node.Label
                                 </text>
@@ -431,7 +436,7 @@
                             <p class="panel-sub">Zero-Copy Memory-Mapped Storage, Bare-Metal Driver Execution &amp; Native Virtualization</p>
                         </div>
                         <div class="graph-stats-chips">
-                            <span class="chip cyan">100% Pure C# .NET 10</span>
+                            <span class="chip cyan">100% Pure C# .NET 10+</span>
                             <span class="chip green">0 Native C++ DLLs</span>
                             <span class="chip">0 Python Runtimes</span>
                         </div>
@@ -443,79 +448,79 @@
                             <div class="layer-badge">LAYER 4: SERVING &amp; APPLICATION</div>
                             <div class="layer-items">
                                 <div class="arch-box highlight">
-                                    <span class="ab-title">⚡ Glacier.Showcase</span>
+                                    <span class="ab-title">Glacier.Showcase</span>
                                     <span class="ab-desc">Real-time telemetry HUD, SVG gauges, and live streaming cockpits.</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">🌐 Glacier.Serve</span>
+                                    <span class="ab-title">Glacier.Serve</span>
                                     <span class="ab-desc">Continuous batching &amp; PagedAttention HTTP (OpenAI / Ollama).</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">💻 glacier CLI</span>
+                                    <span class="ab-title">glacier CLI</span>
                                     <span class="ab-desc">Single unified tool: run, tune, merge, rag, serve, pull.</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">🕸️ Glacier.Rag</span>
+                                    <span class="ab-title">Glacier.Rag</span>
                                     <span class="ab-desc">In-process GraphRAG hybrid retrieval (0.027 ms | 37k QPS).</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="arch-connector">▼ IN-PROCESS UNIFIED MEMORY POINTERS (ZERO TCP SOCKETS) ▼</div>
+                        <div class="arch-connector">IN-PROCESS UNIFIED MEMORY POINTERS (ZERO TCP SOCKETS)</div>
 
                         <div class="arch-layer layer-3">
                             <div class="layer-badge">LAYER 3: COMPUTE &amp; AI CORE ENGINES</div>
                             <div class="layer-items">
                                 <div class="arch-box highlight">
-                                    <span class="ab-title">🧠 Glacier.Inference</span>
+                                    <span class="ab-title">Glacier.Inference</span>
                                     <span class="ab-desc">Universal model matrix (Llama, Phi, DeepSeek, Mistral, Qwen).</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">⚡ Glacier.Tune</span>
+                                    <span class="ab-title">Glacier.Tune</span>
                                     <span class="ab-desc">PEFT LoRA/QLoRA autograd &amp; zero-copy GGUF adapter fusion.</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">🔥 Glacier.Vector</span>
+                                    <span class="ab-title">Glacier.Vector</span>
                                     <span class="ab-desc">AVX-512 SIMD dense cosine similarity (85 GB/s DDR5).</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">🕸️ Glacier.Graph</span>
+                                    <span class="ab-title">Glacier.Graph</span>
                                     <span class="ab-desc">Forward Star CSR zero-allocation entity graph (&lt;1ms traversal).</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="arch-connector">▼ VIRTUAL MEMORY &amp; ZERO-ALLOCATION BUFFERS ▼</div>
+                        <div class="arch-connector">VIRTUAL MEMORY &amp; ZERO-ALLOCATION BUFFERS</div>
 
                         <div class="arch-layer layer-2">
                             <div class="layer-badge">LAYER 2: VIRTUAL MEMORY &amp; KV PAGING</div>
                             <div class="layer-items">
                                 <div class="arch-box">
-                                    <span class="ab-title">🧠 PagedBlockPool</span>
+                                    <span class="ab-title">PagedBlockPool</span>
                                     <span class="ab-desc">16-token non-contiguous page slots (87.5% VRAM saved).</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">📁 Zero-Copy MMF</span>
+                                    <span class="ab-title">Zero-Copy MMF</span>
                                     <span class="ab-desc">GGUF weights mapped directly into address space (sub-15ms cold start).</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="arch-connector">▼ ZERO-OVERHEAD DIRECT DRIVER DISPATCH ▼</div>
+                        <div class="arch-connector">ZERO-OVERHEAD DIRECT DRIVER DISPATCH</div>
 
                         <div class="arch-layer layer-1">
                             <div class="layer-badge">LAYER 1: HARDWARE ACCELERATION TARGETS</div>
                             <div class="layer-items">
                                 <div class="arch-box highlight">
-                                    <span class="ab-title">🟢 NVIDIA Driver (nvcuda.dll)</span>
+                                    <span class="ab-title">NVIDIA Driver (nvcuda.dll)</span>
                                     <span class="ab-desc">Bare-metal SASS GEMV/GEMM kernels (GeForce RTX 40/30).</span>
                                 </div>
                                 <div class="arch-box highlight">
-                                    <span class="ab-title">🔴 AMD Direct3D 12 (d3d12.dll)</span>
+                                    <span class="ab-title">AMD Direct3D 12 (d3d12.dll)</span>
                                     <span class="ab-desc">HLSL Wave32 Compute Shaders (Radeon 890M / RDNA3).</span>
                                 </div>
                                 <div class="arch-box">
-                                    <span class="ab-title">🔵 Host CPU (SIMD AVX-512)</span>
+                                    <span class="ab-title">Host CPU (SIMD AVX-512)</span>
                                     <span class="ab-desc">Fused Multiply-Add multi-threaded vector pipelines.</span>
                                 </div>
                             </div>
@@ -526,7 +531,7 @@
                 <!-- 3 Deep-Dive Explanations -->
                 <div class="arch-explainer-grid">
                     <div class="glass-card">
-                        <h4 class="card-accent-title">⚡ GPU VRAM-Resident &amp; AVX-512 Acceleration</h4>
+                        <h4 class="card-accent-title">GPU VRAM-Resident &amp; AVX-512 Acceleration</h4>
                         <p class="arch-text">
                             Python AI stacks are bottlenecked by the Global Interpreter Lock (GIL), dynamic 4-bit dequantization overheads, and heavy out-of-process IPC serialization.
                         </p>
@@ -536,7 +541,7 @@
                     </div>
 
                     <div class="glass-card">
-                        <h4 class="card-accent-title">🧠 How PagedAttention Saves 87.5% VRAM</h4>
+                        <h4 class="card-accent-title">How PagedAttention Saves 87.5% VRAM</h4>
                         <p class="arch-text">
                             Legacy LLM engines preallocate contiguous 4,096-token KV buffers per user, causing extreme fragmentation.
                         </p>
@@ -546,7 +551,7 @@
                     </div>
 
                     <div class="glass-card">
-                        <h4 class="card-accent-title">🕸️ In-Process Unified GraphRAG</h4>
+                        <h4 class="card-accent-title">In-Process Unified GraphRAG</h4>
                         <p class="arch-text">
                             Traditional GraphRAG requires 4 separate servers (LangChain, ChromaDB, Neo4j, and vLLM) communicating over network sockets, taking 15 to 25 seconds per query.
                         </p>
@@ -763,17 +768,18 @@
 <style>
 .mc-container {
     padding: 1.5rem;
-    color: #e2e8f0;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #e5e7eb;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-variant-numeric: tabular-nums;
     min-height: 100vh;
-    background: radial-gradient(circle at 10% 20%, #0d1527 0%, #060a12 90%);
+    background: radial-gradient(circle at 10% 15%, rgba(6, 182, 212, 0.08) 0%, #0f1014 60%);
 }
 
 .mc-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+    border-bottom: 1px solid #232630;
     padding-bottom: 1.25rem;
     margin-bottom: 1.5rem;
 }
@@ -785,32 +791,30 @@
 }
 
 .pulse-indicator {
-    width: 14px;
-    height: 14px;
-    background-color: #00ffcc;
+    width: 10px;
+    height: 10px;
+    background-color: #22d3ee;
     border-radius: 50%;
-    box-shadow: 0 0 12px #00ffcc;
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
     animation: pulseGlow 1.5s infinite alternate;
 }
 
 @@keyframes pulseGlow {
-    from { opacity: 0.4; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1.1); box-shadow: 0 0 18px #00ffcc; }
+    from { opacity: 0.45; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.1); box-shadow: 0 0 12px rgba(34, 211, 238, 0.8); }
 }
 
 .mc-title {
     font-size: 1.75rem;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     margin: 0;
-    background: linear-gradient(90deg, #00ffcc, #0099ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #e5e7eb;
 }
 
 .mc-subtitle {
     font-size: 0.85rem;
-    color: #8fa0be;
+    color: #8b93a3;
     margin: 0.25rem 0 0 0;
 }
 
@@ -820,8 +824,8 @@
 }
 
 .hud-badge {
-    background: rgba(13, 25, 45, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #131419;
+    border: 1px solid #232630;
     border-radius: 6px;
     padding: 0.4rem 0.8rem;
     display: flex;
@@ -829,49 +833,48 @@
     align-items: flex-end;
 }
 
-.hud-badge.cyan { border-color: rgba(0, 255, 255, 0.4); }
-.hud-badge.green { border-color: rgba(0, 255, 136, 0.4); }
-.hud-badge.purple { border-color: rgba(170, 0, 255, 0.4); }
-.hud-badge.magenta { border-color: rgba(255, 0, 119, 0.4); }
+.hud-badge.cyan { border-color: rgba(6, 182, 212, 0.4); }
+.hud-badge.green { border-color: rgba(16, 185, 129, 0.4); }
+.hud-badge.purple { border-color: rgba(139, 92, 246, 0.4); }
+.hud-badge.magenta { border-color: rgba(34, 211, 238, 0.35); }
 
-.badge-label { font-size: 0.65rem; color: #7e91b3; font-weight: 700; letter-spacing: 0.5px; }
-.badge-val { font-size: 0.95rem; font-weight: 700; color: #fff; }
+.badge-label { font-size: 0.65rem; color: #8b93a3; font-weight: 700; letter-spacing: 0.5px; }
+.badge-val { font-size: 0.95rem; font-weight: 700; color: #e5e7eb; }
 
 .mc-tabs {
     display: flex;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #232630;
     padding-bottom: 0.5rem;
 }
 
 .mc-tab {
     background: transparent;
     border: none;
-    color: #8fa0be;
-    font-size: 0.95rem;
+    color: #8b93a3;
+    font-size: 0.92rem;
     font-weight: 600;
-    padding: 0.6rem 1.2rem;
+    padding: 0.6rem 1.15rem;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .mc-tab:hover {
-    color: #00ffcc;
-    background: rgba(0, 255, 204, 0.05);
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.08);
 }
 
 .mc-tab.active {
-    color: #00ffcc;
-    background: rgba(0, 255, 204, 0.12);
-    border-bottom: 2px solid #00ffcc;
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.14);
+    border-bottom: 2px solid #06b6d4;
 }
 
 .glass-card {
-    background: rgba(13, 21, 38, 0.75);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(0, 255, 204, 0.15);
+    background: #181a20;
+    border: 1px solid #232630;
     border-radius: 12px;
     padding: 1.5rem;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -887,7 +890,7 @@
     margin-top: 0;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #00ffcc;
+    color: #22d3ee;
 }
 
 .gauge-wrapper {
@@ -912,15 +915,15 @@
 .digital-num {
     font-size: 2.5rem;
     font-weight: 900;
-    color: #00ffcc;
-    font-family: 'Consolas', monospace;
-    text-shadow: 0 0 16px rgba(0, 255, 204, 0.6);
+    color: #22d3ee;
+    font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
 }
 
 .digital-unit {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #7e91b3;
+    color: #8b93a3;
     letter-spacing: 1px;
 }
 
@@ -935,16 +938,16 @@
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #8fa0be;
+    color: #8b93a3;
     margin-bottom: 0.4rem;
 }
 
 .mc-select, .mc-input {
     width: 100%;
-    background: #09101f;
-    border: 1px solid rgba(0, 255, 204, 0.2);
+    background: #131419;
+    border: 1px solid #2b2f3a;
     border-radius: 6px;
-    color: #fff;
+    color: #e5e7eb;
     padding: 0.5rem 0.75rem;
     font-size: 0.85rem;
 }
@@ -956,42 +959,42 @@
 }
 
 .mc-btn-primary {
-    background: linear-gradient(135deg, #00ffcc, #0099ff);
-    color: #000;
-    border: none;
+    background: #06b6d4;
+    color: #06131a;
+    border: 1px solid #22d3ee;
     font-weight: 700;
     padding: 0.5rem 1.25rem;
     border-radius: 6px;
     cursor: pointer;
-    transition: filter 0.2s;
+    transition: background-color 0.2s;
     white-space: nowrap;
 }
 
-.mc-btn-primary:hover { filter: brightness(1.2); }
+.mc-btn-primary:hover { background: #22d3ee; }
 .mc-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .terminal-box {
-    background: #060a12;
-    border: 1px solid #162238;
+    background: #0b0c0f;
+    border: 1px solid #232630;
     border-radius: 8px;
     min-height: 220px;
     display: flex;
     flex-direction: column;
     margin-bottom: 1rem;
-    font-family: 'Consolas', monospace;
+    font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }
 
 .terminal-header {
-    background: #0a1120;
+    background: #131419;
     padding: 0.4rem 0.8rem;
     font-size: 0.7rem;
-    color: #6c7d9e;
+    color: #8b93a3;
     display: flex;
     justify-content: space-between;
-    border-bottom: 1px solid #162238;
+    border-bottom: 1px solid #232630;
 }
 
-.status-dot { color: #00ffcc; font-weight: 700; }
+.status-dot { color: #22d3ee; font-weight: 700; }
 
 .terminal-body {
     padding: 1rem;
@@ -1007,14 +1010,14 @@
 .telemetry-bar {
     display: flex;
     justify-content: space-between;
-    background: rgba(13, 21, 38, 0.5);
+    background: #131419;
     padding: 0.75rem 1rem;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid #232630;
 }
 
-.telem-lbl { display: block; font-size: 0.65rem; color: #7e91b3; font-weight: 700; }
-.telem-val { font-size: 1.1rem; font-weight: 800; color: #00ffcc; font-family: 'Consolas', monospace; }
+.telem-lbl { display: block; font-size: 0.65rem; color: #8b93a3; font-weight: 700; }
+.telem-val { font-size: 1.1rem; font-weight: 800; color: #22d3ee; font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
 
 /* Loss tab */
 .headline-scorecard {
@@ -1023,23 +1026,23 @@
     justify-content: space-around;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, rgba(255, 0, 85, 0.1) 0%, rgba(0, 255, 204, 0.1) 100%);
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(6, 182, 212, 0.1) 100%);
 }
 
 .score-side { text-align: center; }
-.score-side.python .score-val { color: #ff5577; font-size: 2.2rem; font-weight: 900; }
-.score-side.glacier .score-val { color: #00ffcc; font-size: 2.2rem; font-weight: 900; }
-.score-hdr { font-size: 0.85rem; font-weight: 700; color: #8fa0be; margin-bottom: 0.25rem; }
-.score-sub { font-size: 0.75rem; color: #6c7d9e; margin-top: 0.25rem; }
+.score-side.python .score-val { color: #ef4444; font-size: 2.2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.score-side.glacier .score-val { color: #22d3ee; font-size: 2.2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.score-hdr { font-size: 0.85rem; font-weight: 700; color: #9ca3af; margin-bottom: 0.25rem; }
+.score-sub { font-size: 0.75rem; color: #8b93a3; margin-top: 0.25rem; }
 
 .vs-badge {
-    background: #ff0077;
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 900;
+    background: #1e2028;
+    color: #e5e7eb;
+    border: 1px solid #2b2f3a;
+    font-size: 0.9rem;
+    font-weight: 800;
     padding: 0.4rem 1rem;
     border-radius: 20px;
-    box-shadow: 0 0 15px rgba(255, 0, 119, 0.5);
 }
 
 .chart-wrapper {
@@ -1057,9 +1060,9 @@
 }
 
 .mc-btn-sm {
-    background: rgba(0, 255, 204, 0.15);
-    border: 1px solid #00ffcc;
-    color: #00ffcc;
+    background: rgba(6, 182, 212, 0.14);
+    border: 1px solid #06b6d4;
+    color: #22d3ee;
     font-size: 0.8rem;
     font-weight: 700;
     padding: 0.3rem 0.75rem;
@@ -1071,21 +1074,21 @@
     display: flex;
     justify-content: space-around;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid #232630;
 }
 
-.l-lbl { display: block; font-size: 0.7rem; color: #7e91b3; font-weight: 700; }
-.l-val { font-size: 1.25rem; font-weight: 800; color: #00ffcc; font-family: 'Consolas', monospace; }
+.l-lbl { display: block; font-size: 0.7rem; color: #8b93a3; font-weight: 700; }
+.l-val { font-size: 1.25rem; font-weight: 800; color: #22d3ee; font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
 
 /* Knowledge Graph */
 .graph-stats-chips { display: flex; gap: 0.5rem; }
-.chip { background: #162238; color: #8fa0be; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
-.chip.green { color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.3); }
-.chip.cyan { color: #00ffff; border: 1px solid rgba(0, 255, 255, 0.3); }
+.chip { background: #1e2028; color: #9ca3af; border: 1px solid #232630; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+.chip.green { color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+.chip.cyan { color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); }
 
 .graph-canvas-box {
-    background: #060a12;
-    border: 1px solid #162238;
+    background: #0b0c0f;
+    border: 1px solid #232630;
     border-radius: 8px;
     height: 420px;
     margin: 1rem 0;
@@ -1095,8 +1098,8 @@
 
 .selected-node-info {
     padding: 0.75rem;
-    background: rgba(0, 255, 204, 0.08);
-    border-left: 3px solid #00ffcc;
+    background: rgba(6, 182, 212, 0.1);
+    border-left: 3px solid #06b6d4;
     border-radius: 4px;
     font-size: 0.85rem;
 }
@@ -1133,22 +1136,22 @@
 .heatmap-cell:hover {
     transform: scale(1.1);
     z-index: 10;
-    outline: 2px solid #00ffcc;
+    outline: 2px solid #22d3ee;
 }
 
 .bandwidth-meter {
-    background: #060a12;
+    background: #0b0c0f;
     padding: 1.5rem;
     border-radius: 8px;
-    border: 1px solid #162238;
+    border: 1px solid #232630;
     text-align: center;
     margin: 1rem 0;
 }
 
-.bm-val { font-size: 2.2rem; font-weight: 900; color: #00ffcc; font-family: 'Consolas', monospace; }
-.bm-lbl { font-size: 0.75rem; color: #7e91b3; font-weight: 700; margin-bottom: 1rem; }
-.bm-bar-wrap { background: #162238; height: 10px; border-radius: 5px; overflow: hidden; }
-.bm-bar-fill { background: linear-gradient(90deg, #0099ff, #00ffcc); height: 100%; }
+.bm-val { font-size: 2.2rem; font-weight: 900; color: #22d3ee; font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.bm-lbl { font-size: 0.75rem; color: #8b93a3; font-weight: 700; margin-bottom: 1rem; }
+.bm-bar-wrap { background: #1e2028; height: 10px; border-radius: 5px; overflow: hidden; }
+.bm-bar-fill { background: linear-gradient(90deg, #0891b2, #22d3ee); height: 100%; }
 
 .feature-bullets {
     display: flex;
@@ -1181,35 +1184,34 @@
 }
 
 .block-cell.free {
-    background: rgba(22, 34, 56, 0.6);
-    border: 1px solid #1f2d47;
-    color: #4a5a78;
+    background: #131419;
+    border: 1px solid #232630;
+    color: #8b93a3;
 }
 
 .block-cell.allocated {
-    background: rgba(0, 255, 204, 0.2);
-    border: 1px solid #00ffcc;
-    color: #00ffcc;
-    box-shadow: 0 0 8px rgba(0, 255, 204, 0.2);
+    background: rgba(6, 182, 212, 0.16);
+    border: 1px solid #06b6d4;
+    color: #22d3ee;
 }
 
 .paged-scorecard {
     display: flex;
     justify-content: space-around;
     padding: 1.25rem;
-    background: rgba(13, 21, 38, 0.5);
+    background: #131419;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid #232630;
 }
 
-.ps-val { font-size: 1.5rem; font-weight: 800; color: #fff; font-family: 'Consolas', monospace; }
-.ps-lbl { font-size: 0.7rem; color: #7e91b3; font-weight: 700; margin-top: 0.2rem; }
-.ps-item.highlight .ps-val { color: #00ffcc; }
+.ps-val { font-size: 1.5rem; font-weight: 800; color: #e5e7eb; font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.ps-lbl { font-size: 0.7rem; color: #8b93a3; font-weight: 700; margin-top: 0.2rem; }
+.ps-item.highlight .ps-val { color: #22d3ee; }
 
 .mc-btn-cancel {
-    background: rgba(255, 0, 85, 0.2);
-    border: 1px solid #ff0055;
-    color: #ff0055;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid #ef4444;
+    color: #ef4444;
     padding: 0.75rem 1.25rem;
     border-radius: 6px;
     font-weight: 700;
@@ -1217,9 +1219,8 @@
     transition: all 0.2s;
 }
 .mc-btn-cancel:hover {
-    background: #ff0055;
+    background: #ef4444;
     color: #fff;
-    box-shadow: 0 0 12px rgba(255, 0, 85, 0.4);
 }
 
 .status-banner {
@@ -1230,28 +1231,28 @@
     border-radius: 6px;
     font-size: 0.85rem;
     margin-top: 0.75rem;
-    font-family: 'Consolas', monospace;
+    font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }
 .status-banner.active {
-    background: rgba(0, 255, 204, 0.1);
-    border: 1px solid rgba(0, 255, 204, 0.3);
-    color: #00ffcc;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    color: #22d3ee;
 }
 .status-banner.error {
-    background: rgba(255, 0, 85, 0.15);
-    border: 1px solid rgba(255, 0, 85, 0.4);
-    color: #ff5588;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
 }
 
 .status-indicator-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #00ffcc;
+    background: #22d3ee;
     animation: statusPulse 1.2s infinite ease-in-out;
 }
 .status-banner.error .status-indicator-dot {
-    background: #ff0055;
+    background: #ef4444;
 }
 @@keyframes statusPulse {
     0%, 100% { transform: scale(1); opacity: 1; }
@@ -1277,21 +1278,21 @@
 }
 
 .arch-layer {
-    background: rgba(13, 21, 38, 0.7);
-    border: 1px solid #1a2844;
+    background: #131419;
+    border: 1px solid #232630;
     border-radius: 8px;
     padding: 1rem;
 }
 
-.arch-layer.layer-4 { border-left: 4px solid #ff0077; }
-.arch-layer.layer-3 { border-left: 4px solid #00ffcc; }
-.arch-layer.layer-2 { border-left: 4px solid #9945ff; }
-.arch-layer.layer-1 { border-left: 4px solid #0099ff; }
+.arch-layer.layer-4 { border-left: 4px solid #22d3ee; }
+.arch-layer.layer-3 { border-left: 4px solid #06b6d4; }
+.arch-layer.layer-2 { border-left: 4px solid #8b5cf6; }
+.arch-layer.layer-1 { border-left: 4px solid #10b981; }
 
 .layer-badge {
     font-size: 0.7rem;
     font-weight: 800;
-    color: #7e91b3;
+    color: #8b93a3;
     letter-spacing: 0.05em;
     margin-bottom: 0.75rem;
 }
@@ -1303,8 +1304,8 @@
 }
 
 .arch-box {
-    background: rgba(6, 10, 18, 0.8);
-    border: 1px solid #162238;
+    background: #0b0c0f;
+    border: 1px solid #232630;
     border-radius: 6px;
     padding: 0.75rem 1rem;
     display: flex;
@@ -1313,32 +1314,31 @@
 }
 
 .arch-box.highlight {
-    border-color: rgba(0, 255, 204, 0.4);
-    box-shadow: 0 0 10px rgba(0, 255, 204, 0.1);
+    border-color: rgba(6, 182, 212, 0.45);
 }
 
 .ab-title {
-    font-family: 'Consolas', monospace;
+    font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
     font-size: 0.85rem;
     font-weight: 800;
-    color: #00ffcc;
+    color: #22d3ee;
 }
 
 .ab-desc {
     font-size: 0.75rem;
-    color: #8fa0be;
+    color: #9ca3af;
     line-height: 1.3;
 }
 
 .arch-connector {
     text-align: center;
-    font-family: 'Consolas', monospace;
+    font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
     font-size: 0.7rem;
     font-weight: 700;
-    color: #00ffcc;
+    color: #22d3ee;
     letter-spacing: 0.1em;
     padding: 0.2rem 0;
-    opacity: 0.7;
+    opacity: 0.8;
 }
 
 .arch-explainer-grid {
@@ -1350,7 +1350,7 @@
 .card-accent-title {
     font-size: 1.05rem;
     font-weight: 800;
-    color: #00ffcc;
+    color: #22d3ee;
     margin-bottom: 0.75rem;
 }
 
