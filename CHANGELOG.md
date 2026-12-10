@@ -2,6 +2,10 @@
 
 All notable changes to `Glacier.Showcase` are documented in this file.
 
+## v1.2.7 (2026-12-10)
+
+- **Dependency Alignment:** Aligned `Glacier.Agent` (`1.9.0`) and `Glacier.Serve` (`1.9.9`) dependencies.
+
 ## v1.2.6 (2026-12-09)
 
 - **Dependency Alignment:** Aligned `Glacier.Inference` (`1.13.1`), `Glacier.Rag` (`1.5.1`), `Glacier.Tune` (`1.8.1`), and `Glacier.Serve` (`1.9.8`) dependencies.
