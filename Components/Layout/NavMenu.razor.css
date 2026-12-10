@@ -17,11 +17,15 @@
 
 .top-row {
     min-height: 3.5rem;
-    background-color: rgba(0,0,0,0.4);
+    background-color: #131419;
+    border-bottom: 1px solid #232630;
 }
 
 .navbar-brand {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e5e7eb;
+    letter-spacing: -0.01em;
 }
 
 .bi {

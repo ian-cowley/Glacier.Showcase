@@ -1,10 +1,14 @@
-![Glacier Showcase Mission Control](docs/images/glacier_mission_control_banner.jpg)
+![Glacier.Showcase Banner](assets/banner.jpg)
 
 # Glacier.Showcase
 
-**Unified .NET 10 Blazor Web Cockpit demonstrating 15 Glacier ecosystem libraries across multi-agent orchestration, real-time hardware telemetry, and live CPU vs GPU benchmarks.**
+[![License: MIT](https://img.shields.io/badge/License-MIT-0891b2.svg)](LICENSE)
+[![.NET 10+](https://img.shields.io/badge/.NET-10%2B-512bd4.svg)](https://dotnet.microsoft.com/)
+[![Website](https://img.shields.io/badge/Website-glaciersoftware.dev-06b6d4.svg)](https://glaciersoftware.dev/)
 
-*Version `1.2.4` | Blazor InteractiveServer (.NET 10) | 15 Integrated Glacier Subsystems*
+**Unified .NET 10+ Blazor Web Cockpit demonstrating 15 Glacier ecosystem libraries across multi-agent orchestration, real-time hardware telemetry, and live CPU vs GPU benchmarks.**
+
+*Version `1.2.7` | Blazor InteractiveServer (.NET 10+) | 15 Integrated Glacier Subsystems*
 
 ## Overview
 
