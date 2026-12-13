@@ -4,19 +4,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0891b2.svg)](LICENSE)
 [![.NET 10+](https://img.shields.io/badge/.NET-10%2B-512bd4.svg)](https://dotnet.microsoft.com/)
+[![Build](https://github.com/ian-cowley/Glacier.Showcase/actions/workflows/build.yml/badge.svg)](https://github.com/ian-cowley/Glacier.Showcase/actions/workflows/build.yml)
 [![Website](https://img.shields.io/badge/Website-glaciersoftware.dev-06b6d4.svg)](https://glaciersoftware.dev/)
+[![Glacier Ecosystem](https://img.shields.io/badge/Glacier-Ecosystem-0891b2.svg)](https://github.com/ian-cowley/Glacier.Ecosystem)
 
-**Unified .NET 10+ Blazor Web Cockpit demonstrating 15 Glacier ecosystem libraries across multi-agent orchestration, real-time hardware telemetry, and live CPU vs GPU benchmarks.**
+`Glacier.Showcase` (`v1.2.7`) is a Blazor InteractiveServer (`.NET 10+`) web cockpit exercising 15 Glacier libraries inside a single process without Python sidecars. Instead of isolated toy scripts, it wires agent tool calls, GraphRAG retrieval, KV cache inspection, and live CPU vs GPU benchmarks into three browser routes.
 
-*Version `1.2.7` | Blazor InteractiveServer (.NET 10+) | 15 Integrated Glacier Subsystems*
+Within the broader platform, `Glacier.Showcase` complements the native desktop IDE (`Glacier.Studio`) and the `glacier` CLI (`Glacier.Cli`) as a browser-based mission control surface you can run locally offline or pair with Gemini and local NPU endpoints.
 
-## Overview
-
-`Glacier.Showcase` brings the Glacier C# stack together in one local web application. Instead of isolated toy examples, it exercises `Glacier.Agent 1.7.1` tool-calling workflows, `Glacier.Rag 1.4.6` + `Glacier.Vector 1.4.0` + `Glacier.Graph 1.3.0` retrieval over tabular and document data, `Glacier.Inference 1.12.0` / `Glacier.Serve 1.9.5` / `Glacier.Tune 1.7.3` / `Glacier.Clavier 1.2.2` local routing and KV pooling, and live `Glacier.Gpu 1.3.0` vs CPU AVX-512 benchmarks inside interactive Razor pages.
-
-Within the broader Glacier ecosystem, `Glacier.Showcase` sits alongside the native desktop IDE (`Glacier.Studio`), the command-line runner (`Glacier.Cli`), and episodic memory / sleep consolidation (`Glacier.MemEx`) as the web cockpit for exploring the stack end to end.
-
-## Visual Views
+![Glacier.Showcase Overview](assets/overview.jpg)
 
 | Multi-Agent Investment Cockpit (`/`) | Mission Control Telemetry (`/mission-control`) |
 | :---: | :---: |
@@ -26,53 +22,56 @@ Within the broader Glacier ecosystem, `Glacier.Showcase` sits alongside the nati
 | :---: |
 | ![Bare-Metal GPU Acceleration Dashboard](docs/images/showcase_gpu_dashboard.png) |
 
-## Integrated Pages & Subsystems
-
-| Route | Component | Glacier Subsystems Exercised |
-| :--- | :--- | :--- |
-| `/` | Multi-Agent Investment Advisor | `Glacier.Agent`, `Glacier.Clavier` (`ShowcaseIntentRouter`), `Glacier.Rag`, `Glacier.Polaris`, `Glacier.Vector`, `Glacier.Plot`, `Glacier.DocTree` |
-| `/mission-control` | Live Hardware & Telemetry Cockpit | `Glacier.Graph` (`GraphStore` / `GraphSearch`), `Glacier.Inference` (`PagedBlockPool`), `Glacier.Vector`, `Glacier.Serve` (`/health` polling), `Glacier.Tune` |
-| `/gpu` | Bare-Metal GPU & SIMD Benchmarks | `Glacier.Gpu`, `Glacier.Tensor`, `Glacier.ML`, `Glacier.Polaris`, `Glacier.Vector`, `Glacier.Plot` |
-
-## Prerequisites & Configuration
-
-- **.NET 10 SDK** (`10.0` or newer).
-- **Optional Local LLM / NPU / Data Paths**: Configured via environment variables or untracked local overrides based on [`appsettings.template.json`](appsettings.template.json). Never commit credentials.
-
-| Setting / Env Var | Purpose | Default / Behavior |
-| :--- | :--- | :--- |
-| `GEMINI_API_KEY` / `GeminiApiKey` | Enables cloud Gemini reasoning and embedding calls in `AgentService` / `GeminiEmbeddingClient`. | Optional; offline fallback behavior works without a key. |
-| `GLACIER_MODELS_DIR` | Directory scanned by `MissionControlService` for local `.gguf` / `.gltb` models. | Scans local repository/home model paths if unset. |
-| `GLACIER_LISTINGS_CSV` | Custom CSV dataset path for `AirbnbDataService`. | Uses bundled sample dataset if unset. |
-| `GLACIER_NPU_ENDPOINT` | Optional OpenAI-compatible local NPU endpoint URL. | Disabled when unset. |
-| `GLACIER_NPU_EMBED_MODEL` | Embedding model name used when `GLACIER_NPU_ENDPOINT` is configured. | Uses service default. |
-
 ## Quick Start
 
-```bash
+Requires the `.NET 10 SDK`. All local intent routing, tabular queries, vector matrices, and GPU/CPU benchmarks work offline without API keys; copy [`appsettings.template.json`](appsettings.template.json) to an untracked `appsettings.Development.json` or set `GEMINI_API_KEY`, `GLACIER_MODELS_DIR`, `GLACIER_LISTINGS_CSV`, or `GLACIER_NPU_ENDPOINT` as needed.
+
+```powershell
 git clone https://github.com/ian-cowley/Glacier.Showcase.git
 cd Glacier.Showcase
 dotnet run -c Release
 ```
 
-Then open the URL printed by Kestrel and navigate between `/`, `/mission-control`, and `/gpu`.
+Run the 46 unit and integration tests:
 
-## Testing
-
-```bash
+```powershell
 dotnet test tests/Glacier.Showcase.Tests/Glacier.Showcase.Tests.csproj -c Release
 ```
 
-The Release test suite passes all 46 unit and integration tests covering agent routing, graph/vector services, mission control telemetry, and PDF/chart helpers.
+## Key Capabilities
 
-## Documentation
+| Route | View | Glacier Subsystems Exercised |
+| :--- | :--- | :--- |
+| `/` | Multi-Agent Investment Advisor | `Glacier.Agent`, `Glacier.Clavier` (`ShowcaseIntentRouter`), `Glacier.Rag`, `Glacier.Polaris`, `Glacier.Vector`, `Glacier.Plot`, `Glacier.DocTree` |
+| `/mission-control` | Live Hardware & Telemetry Cockpit | `Glacier.Gpu`, `Glacier.Graph` (`GraphStore` / `GraphSearch`), `Glacier.Inference` (`PagedBlockPool`), `Glacier.Vector`, `Glacier.Serve` (`/health`), `Glacier.Tune` |
+| `/gpu` | Bare-Metal GPU & SIMD Benchmarks | Live CPU vs GPU timing and `Glacier.Plot` charts across `Glacier.Polaris`, `Glacier.ML`, `Glacier.Tensor`, and `Glacier.Vector` |
 
-- [User Manual](docs/manual.md) — Interactive pages, intent routing, configuration, and local deployment.
-- [Architecture](docs/architecture.md) — Dependency topology across the 15 Glacier packages, services, and Blazor state flow.
-- [Changelog](CHANGELOG.md) — Release history.
+## Platform & CI
 
-## Credits & License
+`Glacier.Showcase` targets `.NET 10` Blazor Server (`InteractiveServer`). Headless CI runs (`ubuntu-latest`) filter hardware-only tests with `dotnet test tests/Glacier.Showcase.Tests/Glacier.Showcase.Tests.csproj -c Release --filter "Category!=Hardware"`.
 
-Developed by Ian Cowley, Antigravity (Google DeepMind) and Claude.
+## Go Deeper
 
-Licensed under the [MIT License](LICENSE).
+- [Tutorial 01: Getting Started](docs/tutorials/01_getting_started.md) — launch Kestrel locally, explore all three routes, and run the test suite
+- [User Manual](docs/manual.md) — page reference, environment variables (`GEMINI_API_KEY`, `GLACIER_NPU_ENDPOINT`), and CI test filters
+- [Architecture](docs/architecture.md) — dependency topology across 15 Glacier packages, services, and Blazor state flow
+- [Changelog](CHANGELOG.md) — release history
+
+## Part of the Glacier Ecosystem
+
+`Glacier.Showcase` demonstrates live in-process interoperability across the [Glacier Ecosystem](https://github.com/ian-cowley/Glacier.Ecosystem):
+
+- [Glacier.Agent](https://github.com/ian-cowley/Glacier.Agent) & [Glacier.Clavier](https://github.com/ian-cowley/Glacier.Clavier) — intent classification and tool-calling agent orchestration
+- [Glacier.Rag](https://github.com/ian-cowley/Glacier.Rag), [Glacier.Vector](https://github.com/ian-cowley/Glacier.Vector), & [Glacier.Graph](https://github.com/ian-cowley/Glacier.Graph) — hybrid vector and CSR graph retrieval
+- [Glacier.Inference](https://github.com/ian-cowley/Glacier.Inference) & [Glacier.Serve](https://github.com/ian-cowley/Glacier.Serve) — `PagedBlockPool` KV accounting and `/health` server polling
+- [Glacier.Gpu](https://github.com/ian-cowley/Glacier.Gpu) & [Glacier.Plot](https://github.com/ian-cowley/Glacier.Plot) — hardware compute kernels and real-time benchmark charts
+
+## Credits & Support
+
+Created by **Ian Cowley** — **[Glacier Software](https://glaciersoftware.dev/)** · MIT License ([LICENSE](LICENSE))  
+Developed with Antigravity (Google DeepMind) and Claude.
+
+- **Website & Docs:** [glaciersoftware.dev](https://glaciersoftware.dev/)
+- **All Repositories:** [github.com/ian-cowley](https://github.com/ian-cowley)
+- **GitHub Sponsors:** [github.com/sponsors/ian-cowley](https://github.com/sponsors/ian-cowley)
+- **Buy Me a Coffee:** [buymeacoffee.com/glaciersoftware](https://buymeacoffee.com/glaciersoftware)
