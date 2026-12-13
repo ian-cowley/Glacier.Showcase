@@ -116,6 +116,11 @@ public sealed class MissionControlService : IDisposable
         Devices = devices ?? Array.Empty<DeviceInfo>();
     }
 
+    internal void SetModelsForTesting(IReadOnlyList<ModelOption> models)
+    {
+        AvailableModels = models ?? Array.Empty<ModelOption>();
+    }
+
     public async Task RefreshAcceleratorTelemetryAsync(CancellationToken ct = default)
     {
         try

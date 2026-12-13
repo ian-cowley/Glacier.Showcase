@@ -29,7 +29,7 @@
                     </span>
                 </h2>
                 <div class="history-selector">
-                    <select @onchange="OnRunSelected" class="history-dropdown">
+                    <select @onchange="OnRunSelected" class="history-dropdown" aria-label="Historical simulation runs">
                         <option value="">-- Active Sandbox Session --</option>
                         @foreach (var file in RunFiles)
                         {
@@ -92,8 +92,8 @@
             }
         </div>
         <div class="chat-input-area">
-            <textarea @bind="Prompt" @bind:event="oninput" @onkeyup="HandleKeyUp" placeholder="e.g. Find cozy cottage vibe under $150 in Westminster" class="chat-input" disabled="@IsThinking" rows="1" id="chatTextarea"></textarea>
-            <button @onclick="SendPrompt" class="send-btn" disabled="@(string.IsNullOrWhiteSpace(Prompt) || IsThinking)">
+            <textarea @bind="Prompt" @bind:event="oninput" @onkeyup="HandleKeyUp" placeholder="e.g. Find cozy cottage vibe under $150 in Westminster" class="chat-input" disabled="@IsThinking" rows="1" id="chatTextarea" aria-label="Investment search prompt"></textarea>
+            <button @onclick="SendPrompt" class="send-btn" disabled="@(string.IsNullOrWhiteSpace(Prompt) || IsThinking)" aria-label="Send prompt" title="Send prompt">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
                 </svg>
@@ -103,19 +103,19 @@
 
     <!-- Right: Visualizer Workspace -->
     <div class="visualizer-panel">
-        <div class="tab-header">
-            <button class="tab-btn @(ActiveTab == "orchestrator" ? "active" : "")" @onclick='() => SetActiveTab("orchestrator")'>Orchestrator Map</button>
-            <button class="tab-btn @(ActiveTab == "candidates" ? "active" : "")" @onclick='() => SetActiveTab("candidates")'>
+        <div class="tab-header" role="tablist" aria-label="Workspace views">
+            <button class="tab-btn @(ActiveTab == "orchestrator" ? "active" : "")" role="tab" aria-selected="@(ActiveTab == "orchestrator" ? "true" : "false")" @onclick='() => SetActiveTab("orchestrator")'>Orchestrator Map</button>
+            <button class="tab-btn @(ActiveTab == "candidates" ? "active" : "")" role="tab" aria-selected="@(ActiveTab == "candidates" ? "true" : "false")" @onclick='() => SetActiveTab("candidates")'>
                 Candidates (@State.FilteredProperties.Count)
             </button>
-            <button class="tab-btn @(ActiveTab == "matches" ? "active" : "")" @onclick='() => SetActiveTab("matches")'>
+            <button class="tab-btn @(ActiveTab == "matches" ? "active" : "")" role="tab" aria-selected="@(ActiveTab == "matches" ? "true" : "false")" @onclick='() => SetActiveTab("matches")'>
                 Vector Matches (@State.FinalMatches.Count)
             </button>
-            <button class="tab-btn @(ActiveTab == "transit" ? "active" : "")" @onclick='() => SetActiveTab("transit")'>Location Audit</button>
-            <button class="tab-btn @(ActiveTab == "underwriting" ? "active" : "")" @onclick='() => SetActiveTab("underwriting")'>
+            <button class="tab-btn @(ActiveTab == "transit" ? "active" : "")" role="tab" aria-selected="@(ActiveTab == "transit" ? "true" : "false")" @onclick='() => SetActiveTab("transit")'>Location Audit</button>
+            <button class="tab-btn @(ActiveTab == "underwriting" ? "active" : "")" role="tab" aria-selected="@(ActiveTab == "underwriting" ? "true" : "false")" @onclick='() => SetActiveTab("underwriting")'>
                 Underwriting (@State.UnderwrittenProperties.Count)
             </button>
-            <button class="tab-btn @(ActiveTab == "prospectus" ? "active" : "")" @onclick='() => SetActiveTab("prospectus")'>Prospectus</button>
+            <button class="tab-btn @(ActiveTab == "prospectus" ? "active" : "")" role="tab" aria-selected="@(ActiveTab == "prospectus" ? "true" : "false")" @onclick='() => SetActiveTab("prospectus")'>Prospectus</button>
             
             <div class="phase-pill @State.ExecutionPhase.ToLower()">
                 Phase: @State.ExecutionPhase
@@ -466,7 +466,7 @@
         <h3 class="inspector-title">
             <span style="color: var(--primary);">@SelectedAgentName</span> - Inspector
         </h3>
-        <button class="inspector-close-btn" @onclick="CloseInspector">&times;</button>
+        <button class="inspector-close-btn" @onclick="CloseInspector" aria-label="Close agent inspector">&times;</button>
     </div>
     <div class="inspector-body">
         @if (ActiveAgentInstance != null)
@@ -534,9 +534,9 @@
 <!-- Property Details Modal -->
 @if (SelectedProperty != null)
 {
-    <div class="modal-overlay" @onclick="() => SelectedProperty = null">
+    <div class="modal-overlay" @onclick="() => SelectedProperty = null" role="dialog" aria-modal="true" aria-label="Property details">
         <div class="modal-content glass-card" @onclick:stopPropagation>
-            <button class="modal-close-btn" @onclick="() => SelectedProperty = null">&times;</button>
+            <button class="modal-close-btn" @onclick="() => SelectedProperty = null" aria-label="Close property details">&times;</button>
             <h2 style="margin-top: 0; color: var(--primary);">@SelectedProperty.Name</h2>
             <p style="color: var(--text-muted); margin-bottom: 1rem;">Borough: @SelectedProperty.Neighbourhood</p>
             <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
@@ -551,7 +551,7 @@
             <h4 style="margin-bottom: 0.5rem; color: var(--secondary);">Investment Summary</h4>
             <p style="font-size: 0.9rem; line-height: 1.5; color: #cbd5e1;">
                 This listing shows an optimized match score of @((SelectedProperty.VibeMatchScore * 100).ToString("F0"))% with your search parameters. 
-                At a price point of $@SelectedProperty.Price per night and rating rating of ★ @SelectedProperty.ReviewScore.ToString("F1"), it forms a strong inclusion in the investment portfolio.
+                At a price point of $@SelectedProperty.Price per night and rating of ★ @SelectedProperty.ReviewScore.ToString("F1"), it forms a strong inclusion in the investment portfolio.
             </p>
         </div>
     </div>
@@ -689,8 +689,7 @@
             if (!ct.IsCancellationRequested)
             {
                 await Task.Delay(50, ct); // Let UI render
-                await JS.InvokeVoidAsync("eval", "const el = document.getElementById('chatTextarea'); if(el) el.style.height = 'auto';");
-                await JS.InvokeVoidAsync("eval", "const el = document.getElementById('chatHistory'); if(el) el.scrollTop = el.scrollHeight;");
+                await JS.InvokeVoidAsync("glacierShowcase.resetChatLayout");
             }
         }
     }
