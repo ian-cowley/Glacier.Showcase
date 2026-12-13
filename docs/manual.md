@@ -34,7 +34,7 @@ Combines natural-language routing (`ShowcaseIntentRouter` powered by `Glacier.Cl
 
 - **Full Prospectus**: Runs neighborhood scoring (`NeighborhoodAssessmentService`), `Glacier.Rag` retrieval, `Glacier.Plot` chart generation, and `Glacier.DocTree` / `PdfReportService` PDF output.
 - **Budget Filter**: Filters `Glacier.Polaris` tabular listings (`AirbnbDataService`) by extracted nightly rate, rooms, or borough aliases (for example `"Notting Hill"` -> `"Kensington and Chelsea"`, `"Shoreditch"` -> `"Hackney"`).
-- **Vibe Search**: Performs semantic similarity ranking using `Glacier.Vector` and `GeminiEmbeddingClient` (when configured).
+- **Vibe Search**: Runs semantic similarity ranking using `Glacier.Vector` and `GeminiEmbeddingClient` (when configured).
 - **Neighborhood Audit**: Aggregates district metrics and statistical comparisons across London boroughs.
 
 The right-hand telemetry panel displays live `TelemetryAgent` state (`Thinking` / `Idle`), model inputs, and execution logs streamed via `AgentOrchestratorState`.
