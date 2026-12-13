@@ -503,10 +503,25 @@ public class AgentService : IDisposable
         PdfReportService pdfService,
         AgentOrchestratorState state,
         IConfiguration config)
+        : this(dataService, assessmentService, pdfService, state, CreateLlmService(config))
+    {
+    }
+
+    private static ILlmService? CreateLlmService(IConfiguration config)
+    {
+        string apiKey = config["GEMINI_API_KEY"] ?? config["GeminiApiKey"] ?? Environment.GetEnvironmentVariable("GEMINI_API_KEY") ?? "";
+        return !string.IsNullOrWhiteSpace(apiKey) ? new GeminiService(apiKey) : null;
+    }
+
+    internal AgentService(
+        AirbnbDataService dataService,
+        NeighborhoodAssessmentService assessmentService,
+        PdfReportService pdfService,
+        AgentOrchestratorState state,
+        ILlmService? llmService)
     {
         State = state;
-        string apiKey = config["GEMINI_API_KEY"] ?? config["GeminiApiKey"] ?? Environment.GetEnvironmentVariable("GEMINI_API_KEY") ?? "";
-        _llmService = !string.IsNullOrWhiteSpace(apiKey) ? new GeminiService(apiKey) : null;
+        _llmService = llmService;
 
         // Instantiate Specialist Agents
         PolarisAnalyst = new TelemetryAgent(

@@ -51,9 +51,16 @@ public class AirbnbDataService : IDisposable
     internal int IndexRebuildCount { get; private set; }
 
     public AirbnbDataService(GeminiEmbeddingClient embeddingClient)
+        : this(embeddingClient, ResolveListingsCsvPath())
+    {
+    }
+
+    internal AirbnbDataService(GeminiEmbeddingClient embeddingClient, string listingsCsvPath)
     {
         _embeddingClient = embeddingClient ?? throw new ArgumentNullException(nameof(embeddingClient));
-        _londonCsvPath = ResolveListingsCsvPath();
+        _londonCsvPath = string.IsNullOrWhiteSpace(listingsCsvPath)
+            ? throw new ArgumentException("Listings CSV path must be provided.", nameof(listingsCsvPath))
+            : Path.GetFullPath(listingsCsvPath);
     }
 
     private static string ResolveListingsCsvPath()

@@ -43,7 +43,7 @@
     </header>
 
     <!-- Navigation Tabs -->
-    <nav class="mc-tabs">
+    <nav class="mc-tabs" aria-label="Mission control sections">
         <button class="mc-tab @(ActiveTab == "speedometer" ? "active" : "")" @onclick='() => SetTab("speedometer")'>
             Inference Speedometer
         </button>
@@ -102,8 +102,8 @@
                     <!-- Controls -->
                     <div class="controls-row">
                         <div class="form-group">
-                            <label>Target Foundation Model</label>
-                            <select @bind="SelectedModelName" class="mc-select" disabled="@IsGenerating">
+                            <label for="mc-model-select">Target Foundation Model</label>
+                            <select id="mc-model-select" @bind="SelectedModelName" class="mc-select" disabled="@IsGenerating">
                                 @foreach (var m in MissionControlSvc.AvailableModels)
                                 {
                                     <option value="@m.Name">@m.Name (@m.Architecture) — @(m.Available ? "Ready" : "Weights Missing")</option>
@@ -111,8 +111,8 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Hardware Acceleration Target</label>
-                            <select @bind="SelectedDeviceName" class="mc-select" disabled="@IsGenerating">
+                            <label for="mc-device-select">Hardware Acceleration Target</label>
+                            <select id="mc-device-select" @bind="SelectedDeviceName" class="mc-select" disabled="@IsGenerating">
                                 @foreach (var d in MissionControlSvc.Devices)
                                 {
                                     <option value="@d.Id">@d.Name (@MissionControlService.FormatDeviceMemory(d))</option>
@@ -122,7 +122,7 @@
                     </div>
 
                     <div class="prompt-input-row">
-                        <input type="text" @bind="InferencePrompt" class="mc-input" placeholder="Enter prompt to benchmark live..." disabled="@IsGenerating" />
+                        <input type="text" @bind="InferencePrompt" class="mc-input" placeholder="Enter prompt to benchmark live..." aria-label="Inference benchmark prompt" disabled="@IsGenerating" />
                         <button class="mc-btn-primary" @onclick="ExecuteInferencePromptAsync" disabled="@IsGenerating">
                             @(IsGenerating ? "Generating..." : "Run Live Inference")
                         </button>
@@ -734,11 +734,16 @@
 
     private (int X, int Y) GetNodePosition(string id)
     {
-        int idx = Math.Abs(id.GetHashCode()) % 1000;
-        int row = (idx % 4);
-        int col = ((idx / 4) % 6);
-        int x = 100 + (col * 140) + ((row % 2) * 30);
-        int y = 60 + (row * 95);
+        int index = GraphNodes.FindIndex(n => string.Equals(n.Id, id, StringComparison.Ordinal));
+        if (index < 0)
+        {
+            index = 0;
+        }
+
+        int col = index % 6;
+        int row = index / 6;
+        int x = 95 + (col * 142) + ((row % 2) * 28);
+        int y = 85 + (row * 130);
         return (x, y);
     }
 
@@ -779,6 +784,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
     border-bottom: 1px solid #232630;
     padding-bottom: 1.25rem;
     margin-bottom: 1.5rem;
@@ -820,6 +827,7 @@
 
 .hud-badges {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
 }
 
@@ -843,6 +851,7 @@
 
 .mc-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid #232630;
@@ -1081,7 +1090,7 @@
 .l-val { font-size: 1.25rem; font-weight: 800; color: #22d3ee; font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
 
 /* Knowledge Graph */
-.graph-stats-chips { display: flex; gap: 0.5rem; }
+.graph-stats-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chip { background: #1e2028; color: #9ca3af; border: 1px solid #232630; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
 .chip.green { color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
 .chip.cyan { color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); }
@@ -1171,6 +1180,7 @@
 
 .block-cell {
     height: 50px;
+    min-width: 0;
     border-radius: 4px;
     display: flex;
     flex-direction: column;

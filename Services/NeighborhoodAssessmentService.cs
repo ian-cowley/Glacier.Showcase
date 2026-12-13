@@ -31,11 +31,18 @@ public class NeighborhoodAssessmentService
     private readonly string _csrGraphPath;
 
     public NeighborhoodAssessmentService()
+        : this(
+            Path.Combine(AppContext.BaseDirectory, "wwwroot", "doctree_db"),
+            Path.Combine(AppContext.BaseDirectory, "wwwroot", "graph_db", "london_transit.bin"),
+            Path.Combine(AppContext.BaseDirectory, "wwwroot", "graph_db", "london_transit.csr"))
     {
-        string baseDir = AppContext.BaseDirectory;
-        _docTreeDbDir = Path.Combine(baseDir, "wwwroot", "doctree_db");
-        _graphDbPath = Path.Combine(baseDir, "wwwroot", "graph_db", "london_transit.bin");
-        _csrGraphPath = Path.Combine(baseDir, "wwwroot", "graph_db", "london_transit.csr");
+    }
+
+    internal NeighborhoodAssessmentService(string docTreeDbDir, string graphDbPath, string csrGraphPath)
+    {
+        _docTreeDbDir = docTreeDbDir;
+        _graphDbPath = graphDbPath;
+        _csrGraphPath = csrGraphPath;
 
         InitializeGraphAndDocTree();
     }
