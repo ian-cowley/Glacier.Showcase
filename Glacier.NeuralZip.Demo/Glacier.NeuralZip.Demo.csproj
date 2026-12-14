@@ -11,10 +11,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Glacier.Codec\src\Glacier.Codec\Glacier.Codec.csproj" />
-    <ProjectReference Include="..\..\Glacier.Bundle\src\Glacier.Bundle\Glacier.Bundle.csproj" />
-    <ProjectReference Include="..\..\Glacier.MemEx\src\Glacier.MemEx\Glacier.MemEx.csproj" />
-    <ProjectReference Include="..\..\Glacier.Inference\src\Glacier.Inference\Glacier.Inference.csproj" />
+    <ProjectReference Include="..\..\Glacier.Codec\src\Glacier.Codec\Glacier.Codec.csproj" Condition="Exists('..\..\Glacier.Codec\src\Glacier.Codec\Glacier.Codec.csproj') and '$(UseLocalProjectReferences)' != 'false'" />
+    <PackageReference Include="Glacier.Codec" Condition="!Exists('..\..\Glacier.Codec\src\Glacier.Codec\Glacier.Codec.csproj') or '$(UseLocalProjectReferences)' == 'false'" />
+    <ProjectReference Include="..\..\Glacier.Bundle\src\Glacier.Bundle\Glacier.Bundle.csproj" Condition="Exists('..\..\Glacier.Bundle\src\Glacier.Bundle\Glacier.Bundle.csproj') and '$(UseLocalProjectReferences)' != 'false'" />
+    <PackageReference Include="Glacier.Bundle" Condition="!Exists('..\..\Glacier.Bundle\src\Glacier.Bundle\Glacier.Bundle.csproj') or '$(UseLocalProjectReferences)' == 'false'" />
+    <ProjectReference Include="..\..\Glacier.MemEx\src\Glacier.MemEx\Glacier.MemEx.csproj" Condition="Exists('..\..\Glacier.MemEx\src\Glacier.MemEx\Glacier.MemEx.csproj') and '$(UseLocalProjectReferences)' != 'false'" />
+    <PackageReference Include="Glacier.MemEx" Condition="!Exists('..\..\Glacier.MemEx\src\Glacier.MemEx\Glacier.MemEx.csproj') or '$(UseLocalProjectReferences)' == 'false'" />
+    <ProjectReference Include="..\..\Glacier.Inference\src\Glacier.Inference\Glacier.Inference.csproj" Condition="Exists('..\..\Glacier.Inference\src\Glacier.Inference\Glacier.Inference.csproj') and '$(UseLocalProjectReferences)' != 'false'" />
+    <PackageReference Include="Glacier.Inference" Condition="!Exists('..\..\Glacier.Inference\src\Glacier.Inference\Glacier.Inference.csproj') or '$(UseLocalProjectReferences)' == 'false'" />
   </ItemGroup>
 
 </Project>
