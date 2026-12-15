@@ -2,6 +2,10 @@
 
 All notable changes to `Glacier.Showcase` are documented in this file.
 
+## Unreleased
+
+- **Dependency Alignment:** Aligned `Glacier.Gpu`, `Glacier.Graphics`, `Glacier.ML`, `Glacier.Plot`, `Glacier.Tensor`, and `Glacier.Vector` package dependencies to `2.0.0`.
+
 ## v1.2.7 (2026-12-10)
 
 - **Dependency Alignment:** Aligned `Glacier.Agent` (`1.9.0`) and `Glacier.Serve` (`1.9.9`) dependencies.
