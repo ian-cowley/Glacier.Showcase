@@ -17,7 +17,7 @@ using Glacier.Inference.Hardware;
 /// Live neural compressor plug-in backed by <c>Glacier.Inference</c> (<see cref="InferenceSession"/> +
 /// <see cref="NeuralProbabilityProvider"/>) and <c>Glacier.Codec</c>'s 56-bit carry-safe
 /// <see cref="RangeEncoder"/> / <see cref="RangeDecoder"/>.
-/// Performs true end-to-end lossless neural compression and decompression with BLAKE3 verification.
+/// Executes end-to-end lossless neural compression and decompression with BLAKE3 verification.
 /// </summary>
 public sealed class QwenNeuralCompressorPlugin : INeuralCompressorPlugin, IDisposable
 {
@@ -113,7 +113,10 @@ public sealed class QwenNeuralCompressorPlugin : INeuralCompressorPlugin, IDispo
         if (compressed.Length < HeaderBytes || !compressed.Slice(0, 4).SequenceEqual(Magic))
             throw new InvalidDataException("Invalid GNZP header.");
 
+        const int MaxGnzpTokens = 16 * 1024 * 1024;
         int tokenCount = BinaryPrimitives.ReadInt32LittleEndian(compressed.Slice(4, 4));
+        if (tokenCount < 0 || tokenCount > MaxGnzpTokens)
+            throw new InvalidDataException($"Invalid GNZP tokenCount: {tokenCount} (allowed 0..{MaxGnzpTokens}).");
         int precisionBits = compressed[8];
         bool useBos = (compressed[9] & 1) != 0;
         if (precisionBits != PrecisionBits)
@@ -122,7 +125,8 @@ public sealed class QwenNeuralCompressorPlugin : INeuralCompressorPlugin, IDispo
         var decoder = new RangeDecoder(compressed.Slice(HeaderBytes));
         _provider.Reset(useBosToken: useBos);
 
-        using var ms = new MemoryStream(tokenCount * 4);
+        int initialCap = Math.Min(checked(tokenCount * 4), 16 * 1024 * 1024);
+        using var ms = new MemoryStream(initialCap);
         for (int t = 0; t < tokenCount; t++)
         {
             _provider.ComputeNextCdf(_cdfBuffer);

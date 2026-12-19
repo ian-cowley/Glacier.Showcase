@@ -148,9 +148,24 @@ public sealed class UiChromeAndMojibakeAuditTests
             Assert.DoesNotContain("InvokeVoidAsync(\"eval\"", content, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("InvokeAsync<", content.Contains("\"eval\"", StringComparison.OrdinalIgnoreCase) ? content : string.Empty, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("new Function(", content, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("#3b82f6", content, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("#2563eb", content, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("#60a5fa", content, StringComparison.OrdinalIgnoreCase);
+            if (file.EndsWith(".razor", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (string line in content.Split('\n'))
+                {
+                    if (line.Contains("MarkupString", StringComparison.Ordinal))
+                    {
+                        // Allow only the audited, HTML-encoded FormatMessage helper in Home.razor.
+                        Assert.Contains("FormatMessage(", line, StringComparison.Ordinal);
+                    }
+                }
+            }
             if (file.EndsWith(".js", StringComparison.OrdinalIgnoreCase))
             {
                 Assert.DoesNotMatch(new Regex(@"\beval\s*\("), content);
+                Assert.DoesNotContain("innerHTML", content, StringComparison.OrdinalIgnoreCase);
             }
         }
     }

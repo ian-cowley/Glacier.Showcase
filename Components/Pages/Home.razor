@@ -781,10 +781,11 @@
                 // 6b. UnderwrittenProperties
                 State.UnderwrittenProperties = report.UnderwrittenProperties ?? new();
 
-                // 7. ProspectusPdfPath
-                State.ProspectusPdfPath = !string.IsNullOrWhiteSpace(report.ProspectusPdfPath)
+                // 7. ProspectusPdfPath (validate safe relative /reports/ prefix to block javascript:/external URLs)
+                string? rawPdf = !string.IsNullOrWhiteSpace(report.ProspectusPdfPath)
                     ? report.ProspectusPdfPath
                     : report.PdfPath;
+                State.ProspectusPdfPath = SanitizeProspectusPdfPath(rawPdf);
 
                 // 8. ExecutionLogs -> StepLogs
                 foreach (var l in report.ExecutionLogs)
@@ -954,6 +955,16 @@
             $"<a href='{match.Value}' target='_blank' rel='noopener noreferrer' style='color: var(--primary); font-weight: bold; text-decoration: underline;'>{match.Value}</a>");
 
         return html;
+    }
+
+    internal static string? SanitizeProspectusPdfPath(string? rawPath)
+    {
+        if (string.IsNullOrWhiteSpace(rawPath)) return null;
+        string trimmed = rawPath.Trim();
+        if (!trimmed.StartsWith("/reports/", StringComparison.OrdinalIgnoreCase)) return null;
+        if (trimmed.Contains("..", StringComparison.Ordinal) || trimmed.Contains('\\') || trimmed.Contains(':')) return null;
+        if (!trimmed.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)) return null;
+        return trimmed;
     }
 
     public void Dispose()

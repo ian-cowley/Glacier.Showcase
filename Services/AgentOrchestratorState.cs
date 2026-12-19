@@ -47,6 +47,7 @@ public class AgentStateInfo
 
 public class AgentOrchestratorState
 {
+    private readonly object _sync = new();
     public List<ChatMessage> ChatMessages { get; } = new();
     public List<AgentLogEntry> StepLogs { get; } = new();
     public Dictionary<string, List<AgentLogEntry>> AgentHistories { get; } = new();
@@ -121,112 +122,139 @@ public class AgentOrchestratorState
 
     public void RegisterAgent(AgentStateInfo info)
     {
-        RegisteredAgents[info.Name] = info;
-        if (!AgentHistories.ContainsKey(info.Name))
+        lock (_sync)
         {
-            AgentHistories[info.Name] = new List<AgentLogEntry>();
+            RegisteredAgents[info.Name] = info;
+            if (!AgentHistories.ContainsKey(info.Name))
+            {
+                AgentHistories[info.Name] = new List<AgentLogEntry>();
+            }
         }
         NotifyStateChanged();
     }
 
     public void SetActiveAgent(string agentName)
     {
-        ActiveAgentName = agentName;
-        ActiveAgentNames = new HashSet<string> { agentName };
-        foreach (var key in RegisteredAgents.Keys)
+        lock (_sync)
         {
-            if (RegisteredAgents[key].Status != "Idle" && RegisteredAgents[key].Status != "Error")
+            ActiveAgentName = agentName;
+            ActiveAgentNames = new HashSet<string> { agentName };
+            foreach (var key in RegisteredAgents.Keys)
             {
-                RegisteredAgents[key].Status = "Idle";
+                if (RegisteredAgents[key].Status != "Idle" && RegisteredAgents[key].Status != "Error")
+                {
+                    RegisteredAgents[key].Status = "Idle";
+                }
             }
-        }
-        if (RegisteredAgents.TryGetValue(agentName, out var info))
-        {
-            info.Status = "Thinking";
+            if (RegisteredAgents.TryGetValue(agentName, out var info))
+            {
+                info.Status = "Thinking";
+            }
         }
         NotifyStateChanged();
     }
 
     public void SetActiveAgents(IEnumerable<string> agentNames)
     {
-        var names = agentNames.ToList();
-        ActiveAgentNames = new HashSet<string>(names);
-        ActiveAgentName = names.FirstOrDefault() ?? "";
-        foreach (var key in RegisteredAgents.Keys)
+        lock (_sync)
         {
-            RegisteredAgents[key].Status = names.Contains(key) ? "Thinking" : "Idle";
+            var names = agentNames.ToList();
+            ActiveAgentNames = new HashSet<string>(names);
+            ActiveAgentName = names.FirstOrDefault() ?? "";
+            foreach (var key in RegisteredAgents.Keys)
+            {
+                RegisteredAgents[key].Status = names.Contains(key) ? "Thinking" : "Idle";
+            }
         }
         NotifyStateChanged();
     }
 
     public void SetAgentStatus(string agentName, string status)
     {
-        if (RegisteredAgents.TryGetValue(agentName, out var info))
+        lock (_sync)
         {
-            info.Status = status;
+            if (RegisteredAgents.TryGetValue(agentName, out var info))
+            {
+                info.Status = status;
+            }
         }
         NotifyStateChanged();
     }
 
     public void SetExecutionPhase(string phase)
     {
-        ExecutionPhase = phase;
+        lock (_sync)
+        {
+            ExecutionPhase = phase;
+        }
         NotifyStateChanged();
     }
 
     public void SelectAgentForInspection(string? agentName)
     {
-        SelectedAgentForInspector = agentName;
+        lock (_sync)
+        {
+            SelectedAgentForInspector = agentName;
+        }
         NotifyStateChanged();
     }
 
     public void AddChatMessage(string sender, string content, string vibe = "Normal")
     {
-        ChatMessages.Add(new ChatMessage { Sender = sender, Content = content, Vibe = vibe });
+        lock (_sync)
+        {
+            ChatMessages.Add(new ChatMessage { Sender = sender, Content = content, Vibe = vibe });
+        }
         NotifyStateChanged();
     }
 
     public void AddStepLog(string agentName, string action, string description, string rawContent = "")
     {
-        var entry = new AgentLogEntry
+        lock (_sync)
         {
-            AgentName = agentName,
-            Action = action,
-            Description = description,
-            RawContent = rawContent
-        };
+            var entry = new AgentLogEntry
+            {
+                AgentName = agentName,
+                Action = action,
+                Description = description,
+                RawContent = rawContent
+            };
 
-        StepLogs.Add(entry);
+            StepLogs.Add(entry);
 
-        if (!AgentHistories.TryGetValue(agentName, out var history))
-        {
-            history = new List<AgentLogEntry>();
-            AgentHistories[agentName] = history;
+            if (!AgentHistories.TryGetValue(agentName, out var history))
+            {
+                history = new List<AgentLogEntry>();
+                AgentHistories[agentName] = history;
+            }
+            history.Add(entry);
         }
-        history.Add(entry);
 
         NotifyStateChanged();
     }
 
     public void Reset()
     {
-        ChatMessages.Clear();
-        StepLogs.Clear();
-        FilteredProperties.Clear();
-        FinalMatches.Clear();
-        UnderwrittenProperties.Clear();
-        ActiveTransitRoute = null;
-        ActiveNeighborhoodProfile = null;
-        ProspectusPdfPath = null;
-        SelectedAgentForInspector = null;
-        ActiveAgentName = "";
-        ActiveAgentNames = new HashSet<string>();
-        ExecutionPhase = "Ready";
-
-        foreach (var agent in RegisteredAgents.Values)
+        lock (_sync)
         {
-            agent.Status = "Idle";
-            AgentHistories[agent.Name].Clear();
+            ChatMessages.Clear();
+            StepLogs.Clear();
+            FilteredProperties.Clear();
+            FinalMatches.Clear();
+            UnderwrittenProperties.Clear();
+            ActiveTransitRoute = null;
+            ActiveNeighborhoodProfile = null;
+            ProspectusPdfPath = null;
+            SelectedAgentForInspector = null;
+            ActiveAgentName = "";
+            ActiveAgentNames = new HashSet<string>();
+            ExecutionPhase = "Ready";
+
+            foreach (var agent in RegisteredAgents.Values)
+            {
+                agent.Status = "Idle";
+                AgentHistories[agent.Name].Clear();
+            }
         }
 
         NotifyStateChanged();
