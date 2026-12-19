@@ -629,8 +629,11 @@
         await MissionControlSvc.RefreshAcceleratorTelemetryAsync();
     }
 
+    private bool _disposed;
+
     public void Dispose()
     {
+        _disposed = true;
         _currentCts?.Cancel();
         _currentCts?.Dispose();
         _currentCts = null;
@@ -670,21 +673,36 @@
                 SelectedDeviceName,
                 (token, tps) =>
                 {
-                    StreamingText += token;
-                    CurrentTokensPerSec = tps;
-                    if (tps > PeakTokensPerSec) PeakTokensPerSec = tps;
-                    GeneratedCount++;
-                    InvokeAsync(StateHasChanged);
+                    if (_disposed) return;
+                    _ = InvokeAsync(() =>
+                    {
+                        if (_disposed) return;
+                        StreamingText += token;
+                        CurrentTokensPerSec = tps;
+                        if (tps > PeakTokensPerSec) PeakTokensPerSec = tps;
+                        GeneratedCount++;
+                        StateHasChanged();
+                    });
                 },
                 onStatus: status =>
                 {
-                    StatusMessage = status;
-                    InvokeAsync(StateHasChanged);
+                    if (_disposed) return;
+                    _ = InvokeAsync(() =>
+                    {
+                        if (_disposed) return;
+                        StatusMessage = status;
+                        StateHasChanged();
+                    });
                 },
                 onFirstTokenMs: ms =>
                 {
-                    PrefillMs = ms;
-                    InvokeAsync(StateHasChanged);
+                    if (_disposed) return;
+                    _ = InvokeAsync(() =>
+                    {
+                        if (_disposed) return;
+                        PrefillMs = ms;
+                        StateHasChanged();
+                    });
                 },
                 ct: _currentCts.Token);
         }
@@ -700,7 +718,10 @@
         finally
         {
             IsGenerating = false;
-            StateHasChanged();
+            if (!_disposed)
+            {
+                await InvokeAsync(StateHasChanged);
+            }
         }
     }
 

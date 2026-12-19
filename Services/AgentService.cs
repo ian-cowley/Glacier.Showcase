@@ -171,7 +171,7 @@ public class SemanticSearchTool : ITool
     private readonly AirbnbDataService _dataService;
     private readonly AgentOrchestratorState _state;
     public string Name => "SemanticSearch";
-    public string Description => "Performs semantic vector search on the filtered properties to find the best match for a specific vibe or description.";
+    public string Description => "Runs semantic vector search on the filtered properties to find the best match for a specific vibe or description.";
 
     public SemanticSearchTool(AirbnbDataService dataService, AgentOrchestratorState state)
     {
@@ -609,7 +609,7 @@ public class AgentService : IDisposable
             instruction: @"You are the Acquisition Manager. Your goal is to coordinate a team of specialized agents to find the best properties and compile a comprehensive prospectus.
 You have the following specialists:
 1. Polaris Analyst (via DelegateToPolarisAnalyst tool): Filters listings by max price and min reviews.
-2. Vector Specialist (via DelegateToVectorSpecialist tool): Performs semantic search for a specific vibe on the filtered listings.
+2. Vector Specialist (via DelegateToVectorSpecialist tool): Runs semantic search for a specific vibe on the filtered listings.
 3. Risk Auditor (via DelegateToRiskAuditor tool): Audits safety, vibe, crime, and transit routes for the target neighborhood.
 4. Prospectus Designer (via DelegateToProspectusDesigner tool): Generates a high-quality PDF prospectus containing the final matches, investment rationale, transit route, and neighborhood safety profile.
 

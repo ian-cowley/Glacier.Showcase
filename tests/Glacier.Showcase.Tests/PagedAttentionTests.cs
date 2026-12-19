@@ -70,7 +70,7 @@ public class PagedAttentionTests
         Assert.Equal(0, pool.FreeBlocksCount);
         Assert.Equal(2, pool.AllocatedBlocksCount);
 
-        // Free one block and ensure we can allocate again
+        // Free one block and verify we can allocate again
         pool.FreeBlock(b1);
         Assert.True(pool.TryAllocateBlock(out int b4));
         Assert.Equal(b1, b4); // LIFO stack reuse

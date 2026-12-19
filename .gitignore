@@ -21,6 +21,18 @@ appsettings*.json
 !appsettings.template.json
 *.env*
 .env*
+*.vault
+.vault_pass*
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+*.secret*
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
 
 # AI assistant artifacts
 .gemini/

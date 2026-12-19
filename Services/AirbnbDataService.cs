@@ -316,7 +316,7 @@ public class AirbnbDataService : IDisposable
                 oldStorage?.Dispose();
             }
 
-            // 4. Perform SIMD HNSW search on unit-normalized vectors (DotProduct == Cosine Similarity)
+            // 4. Run SIMD HNSW search on unit-normalized vectors (DotProduct == Cosine Similarity)
             var results = _cachedHnswIndex.Search(normalizedQuery, topK);
             return MapSearchResults(results);
         }

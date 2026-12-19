@@ -120,7 +120,7 @@ public class GpuAccelerationBenchmarkService
         sw.Stop();
         double gpuMs = sw.Elapsed.TotalMilliseconds / 10.0;
 
-        bool verified = Math.Abs(cpuOut[0] - gpuOut[0]) < 1e-4f;
+        bool verified = VerifyAllClose(cpuOut, gpuOut, absTol: 1e-4f, relTol: 1e-4f);
         double throughputGb = (n * sizeof(float) * 3.0) / (gpuMs * 1e6); // 2 reads + 1 write
 
         return new BenchmarkResult(
@@ -168,7 +168,7 @@ public class GpuAccelerationBenchmarkService
         sw.Stop();
         double gpuMs = sw.Elapsed.TotalMilliseconds / 5.0;
 
-        bool verified = cpuAssignments[0] == gpuAssignments[0];
+        bool verified = VerifyAllEqual(cpuAssignments, gpuAssignments);
         double throughputMSamples = (rows / (gpuMs * 1000.0));
 
         return new BenchmarkResult(
@@ -214,7 +214,7 @@ public class GpuAccelerationBenchmarkService
         sw.Stop();
         double gpuMs = sw.Elapsed.TotalMilliseconds / 5.0;
 
-        bool verified = Math.Abs(cpuC[0, 0] - gpuC[0, 0]) < 1.0f;
+        bool verified = VerifyAllClose(new ReadOnlySpan<float>(cpuC.DataPointer, m * n), new ReadOnlySpan<float>(gpuC.DataPointer, m * n), absTol: 1.0f, relTol: 1e-2f);
         double tflops = (2.0 * m * k * n) / (gpuMs * 1e9);
 
         return new BenchmarkResult(
@@ -258,7 +258,7 @@ public class GpuAccelerationBenchmarkService
         sw.Stop();
         double gpuMs = sw.Elapsed.TotalMilliseconds / 5.0;
 
-        bool verified = Math.Abs(cpuScores[0] - gpuScores[0]) < 1e-3f;
+        bool verified = VerifyAllClose(cpuScores, gpuScores, absTol: 1e-3f, relTol: 1e-3f);
         double mVecPerSec = ((double)count * batchSize) / (gpuMs * 1000.0);
 
         return new BenchmarkResult(
@@ -309,7 +309,7 @@ public class GpuAccelerationBenchmarkService
         sw.Stop();
         double gpuMs = sw.Elapsed.TotalMilliseconds / 10.0;
 
-        bool verified = Math.Abs(cpuOutY[0] - gpuOutY[0]) < 1e-4f;
+        bool verified = VerifyAllClose(cpuOutY, gpuOutY, absTol: 1e-4f, relTol: 1e-4f);
         double throughputMPoints = (totalPoints / (gpuMs * 1000.0));
 
         return new BenchmarkResult(
@@ -354,7 +354,7 @@ public class GpuAccelerationBenchmarkService
         sw.Stop();
         double gpuMs = sw.Elapsed.TotalMilliseconds / 5.0;
 
-        bool verified = Math.Abs(cpuDensity[0] - gpuDensity[0]) < 1e-3f;
+        bool verified = VerifyAllClose(cpuDensity, gpuDensity, absTol: 1e-3f, relTol: 1e-3f);
         double evaluationsPerSec = ((double)numSamples * numGrid) / (gpuMs * 1000.0);
 
         return new BenchmarkResult(
@@ -368,5 +368,26 @@ public class GpuAccelerationBenchmarkService
             evaluationsPerSec,
             DetectedHardware,
             verified);
+    }
+
+    internal static bool VerifyAllClose(ReadOnlySpan<float> expected, ReadOnlySpan<float> actual, float absTol, float relTol)
+    {
+        if (expected.Length != actual.Length) return false;
+        for (int i = 0; i < expected.Length; i++)
+        {
+            float e = expected[i];
+            float a = actual[i];
+            if (!float.IsFinite(e) || !float.IsFinite(a)) return false;
+            float diff = MathF.Abs(e - a);
+            if (diff > absTol + relTol * MathF.Max(MathF.Abs(e), MathF.Abs(a)))
+                return false;
+        }
+        return true;
+    }
+
+    internal static bool VerifyAllEqual(ReadOnlySpan<int> expected, ReadOnlySpan<int> actual)
+    {
+        if (expected.Length != actual.Length) return false;
+        return expected.SequenceEqual(actual);
     }
 }
